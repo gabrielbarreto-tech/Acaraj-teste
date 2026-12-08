@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Acarajé de Eniara: acarajé baiano feito na hora, com dendê, tradição e uma história de família em Madre de Deus.">
+<title>Acarajé de Eniara | O sabor da Bahia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ===== 1. MENU ===== -->
+<header class="topbar">
+  <div class="wrap nav">
+    <a class="brand" href="#inicio" aria-label="Eniara Acarajé"><b>ENIARA</b><small>ACARAJÉ</small></a>
+    <nav id="menu">
+      <a href="#inicio" data-i18n="n_home">Início</a>
+      <a href="#acaraje" data-i18n="n_about">O Acarajé</a>
+      <a href="#cardapio" data-i18n="n_menu">Cardápio</a>
+      <a href="#historia" data-i18n="n_story">História</a>
+      <a href="#contato" data-i18n="n_contact">Contato</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Idioma"><button type="button" data-lang="pt">PT</button><button type="button" data-lang="en">EN</button><button type="button" data-lang="es">ES</button></div>
+    <button class="cart-btn" type="button" aria-label="Carrinho" aria-expanded="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.7 12.4a1 1 0 0 0 1 .8h8.6a1 1 0 0 0 1-.8L20 8H6"/></svg><span class="count" id="cart-count">0</span></button>
+    <button class="burger" aria-label="Menu" aria-expanded="false">☰</button>
+  </div>
+</header>
+
+<!-- ===== CARRINHO ===== -->
+<aside class="cart" id="cart" hidden aria-label="Carrinho">
+  <div class="cart-head"><h3 data-i18n="cart_title">Meu Carrinho</h3><button class="x" type="button" data-close aria-label="Fechar">✕</button></div>
+  <div id="cart-items"></div>
+ <div class="cart-foot" id="cart-foot">
+
+  <input
+    id="cust-name"
+    maxlength="60"
+    placeholder="Seu nome"
+    autocomplete="name"
+  >
+
+  <label for="delivery-type">Como deseja receber?</label>
+
+  <select id="delivery-type">
+    <option value="retirada">Retirar no local</option>
+    <option value="entrega">Receber por entrega</option>
+  </select>
+
+  <div id="address-area" hidden>
+
+  <label for="delivery-street">Rua</label>
+  <input
+    id="delivery-street"
+    type="text"
+    placeholder="Nome da rua"
+    autocomplete="address-line1"
+  >
+
+  <div class="address-row">
+    <div>
+      <label for="delivery-number">Número</label>
+      <input
+        id="delivery-number"
+        type="text"
+        placeholder="Nº"
+      >
+    </div>
+
+    <div>
+      <label for="delivery-complement">Complemento (opcional)</label>
+      <input
+        id="delivery-complement"
+        type="text"
+        placeholder="Casa, apartamento..."
+      >
+    </div>
+  </div>
+
+</div>
+
+<!-- PERSONALIZAÇÃO DO PEDIDO -->
+<section class="custom-order">
+
+  <h3>♨ Personalize seu pedido</h3>
+
+  <p>Escolha como deseja receber seu acarajé.</p>
+
+  <label class="custom-option">
+    <input type="checkbox" name="customization" value="Com pimenta">
+    <span>Com pimenta</span>
+  </label>
+
+  <label class="custom-option">
+    <input type="checkbox" name="customization" value="Sem salada">
+    <span>Sem salada</span>
+  </label>
+
+  <label class="custom-option">
+    <input type="checkbox" name="customization" value="Sem vatapá">
+    <span>Sem vatapá</span>
+  </label>
+
+  <label class="custom-option">
+    <input type="checkbox" name="customization" value="Sem caruru">
+    <span>Sem caruru</span>
+  </label>
+
+  <small>Selecione apenas as alterações que desejar.</small>
+
+</section>
+
+  <label for="attendant" data-i18n="attendant_label">Escolha o atendente</label>
+
+  <select id="attendant">
+    <option value="557196933567">
+      Atendente 1
+    </option>
+
+    <option value="557196201428">
+      Atendente 2
+    </option>
+  </select>
+
+  <div class="sum">
+    <span>Subtotal</span>
+    <strong id="cart-total">R$ 0,00</strong>
+  </div>
+
+  <button
+    class="btn wa"
+    type="button"
+    id="checkout"
+  >
+    Finalizar pedido pelo WhatsApp
+  </button>
+
+  <button
+    class="clear"
+    type="button"
+    id="clear"
+  >
+    Limpar carrinho
+  </button>
+
+</div>
+</aside>
+<div class="notice" id="notice" hidden role="status"><span class="ok">✓</span><div><strong data-i18n="ok_t">Pedido pronto!</strong><p data-i18n="ok_p">.</p></div><button class="x" type="button" data-close-notice aria-label="Fechar">✕</button></div>
+
+<main>
+
+
+<!-- ===== 2. INÍCIO ===== -->
+<section id="inicio" class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+
+      <h1>
+        <span>Acarajé de Eniara</span>
+        <em>O sabor da Bahia na palma da mão.</em>
+      </h1>
+
+      <p class="lead">
+        Acarajé feito na hora, com dendê, tradição
+        e aquele tempero que só a Bahia sabe fazer.
+      </p>
+<div class="business-status" id="business-status" aria-live="polite">
+  <span class="status-dot"></span>
+  <span id="business-status-text">Verificando funcionamento...</span>
+  <small id="business-hours-text">Todos os dias, das 18h às 21h</small>
+</div>
+      <div class="actions">
+        <a class="btn" href="#cardapio">
+          Conheça nosso acarajé
+        </a>
+
+        <a class="btn ghost" href="#contato">
+          Onde encontrar
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+<!-- ===== 3. O ACARAJÉ ===== -->
+<section id="acaraje" class="section">
+  <div class="wrap">
+    <div class="two">
+      <div class="rv">
+        <p class="kicker"><i>01</i><span data-i18n="a_eyebrow">Sobre o acarajé</span></p>
+        <h2><span data-i18n="a_h2a">Mais que comida.</span> <em data-i18n="a_h2b">É cultura.</em></h2>
+      </div>
+      <div class="rv txt">
+        <p data-i18n="a_p1">.</p>
+        <p data-i18n="a_p2">.</p>
+      </div>
+    </div>
+  </div>
+  <div class="band rv">
+    <img src="imagens/hero.jpg" alt="">
+    <p><span data-i18n="b1">Feito com tradição.</span><br><span data-i18n="b2">Servido com amor.</span></p>
+  </div>
+</section>
+
+
+
+<!-- ===== 4. CARDÁPIO ===== -->
+<section id="cardapio" class="section tint">
+  <div class="wrap menu-grid">
+
+    <div class="menu-info rv">
+      <p class="kicker">
+        <i>02</i>
+        <span data-i18n="m_eyebrow">Nosso cardápio</span>
+      </p>
+
+      <h2>
+        <span data-i18n="m_h2a">Escolha o</span>
+        <em data-i18n="m_h2b">seu acarajé.</em>
+      </h2>
+
+      <p class="side" data-i18n="m_p">
+        Sabor e tradição da Bahia em cada escolha.
+      </p>
+    </div>
+
+    <div class="cards">
+
+      <!-- 1. ACARAJÉ SEM CAMARÃO -->
+      <article class="dish rv" data-id="d1">
+        <div class="ph">
+          <img src="imagem de acarajé do carrinho/sem camarão.png"
+               alt="Acarajé sem camarão"
+               loading="lazy">
+          <span class="price">R$ 10,00</span>
+        </div>
+        <div class="body">
+          <h3>Acarajé sem camarão</h3>
+          <p>Acarajé tradicional sem camarão.</p>
+          <div class="buy">
+            <div class="qty">
+              <button type="button" data-q="-1" aria-label="Diminuir">−</button>
+              <output>1</output>
+              <button type="button" data-q="1" aria-label="Aumentar">+</button>
+            </div>
+            <button class="add" type="button">Adicionar</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 2. ACARAJÉ COM CAMARÃO -->
+      <article class="dish rv" data-id="d2">
+        <div class="ph">
+          <img src="imagem de acarajé do carrinho/Com camarão.png"
+               alt="Acarajé com camarão"
+               loading="lazy">
+          <span class="price">R$ 12,00</span>
+        </div>
+        <div class="body">
+          <h3>Acarajé com camarão</h3>
+          <p>Acarajé tradicional com camarão.</p>
+          <div class="buy">
+            <div class="qty">
+              <button type="button" data-q="-1" aria-label="Diminuir">−</button>
+              <output>1</output>
+              <button type="button" data-q="1" aria-label="Aumentar">+</button>
+            </div>
+            <button class="add" type="button">Adicionar</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 3. ACARAJÉ SEM CAMARÃO (PRATO) -->
+      <article class="dish rv" data-id="d3">
+        <div class="ph">
+          <img src="imagem de acarajé do carrinho/No prato sem camarão.png"
+               alt="Acarajé sem camarão servido no prato"
+               loading="lazy">
+          <span class="price">R$ 12,00</span>
+        </div>
+        <div class="body">
+          <h3>Acarajé sem camarão (prato)</h3>
+          <p>Acarajé servido no prato, sem camarão.</p>
+          <div class="buy">
+            <div class="qty">
+              <button type="button" data-q="-1" aria-label="Diminuir">−</button>
+              <output>1</output>
+              <button type="button" data-q="1" aria-label="Aumentar">+</button>
+            </div>
+            <button class="add" type="button">Adicionar</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 4. ACARAJÉ COM CAMARÃO (PRATO) -->
+      <article class="dish rv" data-id="d4">
+        <div class="ph">
+          <img src="imagem de acarajé do carrinho/com caramão no prato.png"
+               alt="Acarajé com camarão servido no prato"
+               loading="lazy">
+          <span class="price">R$ 15,00</span>
+        </div>
+        <div class="body">
+          <h3>Acarajé com camarão (prato)</h3>
+          <p>Acarajé com camarão servido no prato.</p>
+          <div class="buy">
+            <div class="qty">
+              <button type="button" data-q="-1" aria-label="Diminuir">−</button>
+              <output>1</output>
+              <button type="button" data-q="1" aria-label="Aumentar">+</button>
+            </div>
+            <button class="add" type="button">Adicionar</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 5. ABARÁ -->
+      <article class="dish rv" data-id="d5">
+        <div class="ph">
+          <img src="imagem de acarajé do carrinho/Abará.png"
+               alt="Abará tradicional da culinária baiana"
+               loading="lazy">
+          <span class="price">R$ 12,00</span>
+        </div>
+        <div class="body">
+          <h3>Abará</h3>
+          <p>Abará tradicional da culinária baiana.</p>
+          <div class="buy">
+            <div class="qty">
+              <button type="button" data-q="-1" aria-label="Diminuir">−</button>
+              <output>1</output>
+              <button type="button" data-q="1" aria-label="Aumentar">+</button>
+            </div>
+            <button class="add" type="button">Adicionar</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 6. ABARÁ (PRATO) -->
+      <article class="dish rv" data-id="d6">
+        <div class="ph">
+          <img src="imagem de acarajé do carrinho/Abará no prato.png"
+               alt="Abará servido no prato"
+               loading="lazy">
+          <span class="price">R$ 15,00</span>
+        </div>
+        <div class="body">
+          <h3>Abará (prato)</h3>
+          <p>Abará servido como refeição no prato.</p>
+          <div class="buy">
+            <div class="qty">
+              <button type="button" data-q="-1" aria-label="Diminuir">−</button>
+              <output>1</output>
+              <button type="button" data-q="1" aria-label="Aumentar">+</button>
+            </div>
+            <button class="add" type="button">Adicionar</button>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== 5. HISTÓRIA ===== -->
+<section id="historia" class="section">
+  <div class="wrap two story">
+    <figure class="story-photo rv"><img src="imagens/troféu.jpeg" alt="Prato de acarajé com camarão, vatapá e caruru" loading="lazy"></figure>
+    <div class="rv">
+      <p class="kicker"><i>03</i><span data-i18n="s_eyebrow">Uma história de família</span></p>
+      <h2><span data-i18n="s_h2a">Antes de ser um tabuleiro,</span> <em data-i18n="s_h2b">foi um legado.</em></h2>
+      <div class="txt">
+        <p data-i18n-html="s1">.</p><p data-i18n-html="s2">.</p><p data-i18n-html="s3">.</p><p data-i18n-html="s4">.</p><p data-i18n-html="s5">.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 6. CULTURA DO ACARAJÉ ===== -->
+<section id="cultura" class="section dark">
+  <div class="wrap">
+    <div class="culture-heading rv">
+      <p class="kicker gold">
+        <i>04</i>
+        <span data-i18n="culture_eyebrow">Conheça nossa cultura</span>
+      </p>
+
+      <h2>
+        <span data-i18n="culture_title1">Muito além de um prato,</span>
+        <em data-i18n="culture_title2">uma história brasileira.</em>
+      </h2>
+
+      <p class="culture-intro" data-i18n="culture_intro">
+        Uma tradição que nasceu da herança africana e se tornou um dos grandes símbolos da Bahia.
+      </p>
+    </div>
+
+    <div class="culture-table rv">
+      <div class="culture-row">
+        <div class="culture-label" data-i18n="culture_what_label">O que é?</div>
+        <div data-i18n="culture_what">
+          O acarajé é um bolinho feito de feijão-fradinho moído, cebola e sal, frito em azeite de dendê.
+        </div>
+      </div>
+
+      <div class="culture-row">
+        <div class="culture-label" data-i18n="culture_origin_label">Origem</div>
+        <div data-i18n="culture_origin">
+          Sua história está ligada à cultura iorubá e à herança africana trazida ao Brasil.
+        </div>
+      </div>
+
+      <div class="culture-row">
+        <div class="culture-label" data-i18n="culture_serving_label">Como é servido?</div>
+        <div data-i18n="culture_serving">
+          Pode ser recheado com vatapá, caruru, salada, camarão e pimenta, conforme a preferência.
+        </div>
+      </div>
+
+      <div class="culture-row">
+        <div class="culture-label" data-i18n="culture_meaning_label">O que representa?</div>
+        <div data-i18n="culture_meaning">
+          Representa resistência, ancestralidade, identidade afro-brasileira e tradição. Na Bahia, também está ligado à história das baianas de acarajé.
+        </div>
+      </div>
+    </div>
+
+    <p class="culture-note rv" data-i18n="culture_note">
+      Em 2005, o Ofício das Baianas de Acarajé foi reconhecido como Patrimônio Cultural do Brasil.
+    </p>
+  </div>
+</section>
+
+<!-- ===== 7. CONTATO ===== -->
+<section id="contato" class="visit">
+  <div class="wrap two center">
+    <div class="rv">
+      <p class="kicker gold"><span data-i18n="v_eyebrow">Venha nos conhecer</span></p>
+      <h2><span data-i18n="v_h2a">O próximo acarajé</span> <em data-i18n="v_h2b">pode ser o seu.</em></h2>
+      <p class="lead" data-i18n="v_p">.</p>
+    
+<div class="actions">
+  <a class="btn gold"
+     href="#"
+     data-link="instagram"
+     target="_blank"
+     rel="noopener noreferrer">
+    Instagram
+  </a>
+
+  <a class="btn ghost light"
+     href="https://wa.me/557196933567"
+     target="_blank"
+     rel="noopener noreferrer">
+    WhatsApp - Atendimento 1
+  </a>
+
+  <a class="btn ghost light"
+     href="https://wa.me/557196201428"
+     target="_blank"
+     rel="noopener noreferrer">
+    WhatsApp - Atendimento 2
+  </a>
+</div>
+
+    </div>
+    <aside class="where rv">
+      <span class="pin" aria-hidden="true">📍</span>
+      <h3 data-i18n="w_h">Onde estamos</h3>
+      <p data-i18n="w_p">.</p>
+      <a href="https://maps.app.goo.gl/HmH7sRekp7oZPszw7">Ver localização →</a>
+    </aside>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span class="flogo">Eniara<small>ACARAJÉ</small></span>
+    <p data-i18n="foot1">Sabor, tradição e cultura da Bahia.</p>
+    <p class="small" data-i18n="foot2">© 2026 Acarajé de Eniara.</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="lang.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
